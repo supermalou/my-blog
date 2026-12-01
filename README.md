@@ -4,14 +4,14 @@
 不需要服务器，也不需要备案（用默认域名时）。
 
 - 线上地址：`https://<项目名>.pages.dev`（部署后回填）
-- 仓库地址：`https://github.com/<用户名>/<仓库名>`（推送后回填）
+- 仓库地址：<https://github.com/supermalou/my-blog>
 
 ## 当前状态
 
 - [x] 本地项目初始化、构建通过（18 个静态文件）
 - [x] 两篇示例文章 + 关于页 + 中文导航
 - [x] 本地静态服务验收：首页/文章页/归档/标签/分类/样式全部 200
-- [ ] 推送到 GitHub（还没有仓库，见下文「首次上线」）
+- [x] 已推送到 GitHub（`main` 分支）
 - [ ] 创建 Cloudflare Pages 项目
 - [ ] 回填 `_config.yml` 里的 `url:`
 
@@ -66,23 +66,14 @@ git push
 
 推送后 Cloudflare Pages 会自动构建，约 1 分钟上线。
 
-## 首次上线（还没有 GitHub 仓库，从这里开始）
+## 首次上线（仓库已推送，只剩 Cloudflare 侧）
 
-1. 登录 GitHub，右上角 **New repository**，仓库名建议 `my-blog`；
-   **不要**勾选 "Add a README file"（本地已经有内容，勾了会冲突）。
-2. 本地进入项目目录并推送：
+仓库 <https://github.com/supermalou/my-blog> 已推送，`main` 分支就是源文件。
+如果换了电脑，先 `git clone` 再 `npm install --ignore-scripts` 即可恢复环境。
 
-```bash
-cd blog
-git remote add origin https://github.com/<你的用户名>/my-blog.git
-git push -u origin main
-```
-
-   首次推送会弹出浏览器登录 GitHub 的授权窗口，登录后自动完成。
-
-3. 打开 <https://dash.cloudflare.com/> → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，
+1. 打开 <https://dash.cloudflare.com/> → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，
    授权 GitHub 并选中 `my-blog` 仓库。
-4. 构建设置：
+2. 构建设置：
 
    | 字段 | 填写 |
    | --- | --- |
@@ -93,7 +84,7 @@ git push -u origin main
 
    若当前控制台没有 "Build output directory" 字段，直接部署即可，`wrangler.jsonc` 已声明 `./public`。
 
-5. 构建完成后得到 `https://my-blog.pages.dev`（名字被占用时会自动加后缀）。
+3. 构建完成后得到 `https://my-blog.pages.dev`（名字被占用时会自动加后缀）。
    把这个地址写回 `_config.yml` 的 `url:`，再 `git commit && git push` 一次，站内链接才会正确。
 
 ## 部署配置（Cloudflare Pages）
