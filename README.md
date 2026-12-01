@@ -3,7 +3,7 @@
 用 [Hexo](https://hexo.io/) 生成的静态博客，源码托管在 GitHub，由 Cloudflare Pages 自动构建发布。
 不需要服务器，也不需要备案（用默认域名时）。
 
-- 线上地址：`https://<项目名>.pages.dev`（部署后回填）
+- 线上地址：<https://malou-blog.pages.dev>
 - 仓库地址：<https://github.com/supermalou/my-blog>
 
 ## 当前状态
@@ -12,8 +12,8 @@
 - [x] 两篇示例文章 + 关于页 + 中文导航
 - [x] 本地静态服务验收：首页/文章页/归档/标签/分类/样式全部 200
 - [x] 已推送到 GitHub（`main` 分支）
-- [ ] 创建 Cloudflare Pages 项目
-- [ ] 回填 `_config.yml` 里的 `url:`
+- [x] Cloudflare Pages 项目 `malou-blog`，已连接仓库并自动部署
+- [x] `_config.yml` 的 `url:` 已回填，线上页面实测 200
 
 ## 目录结构
 
@@ -66,38 +66,38 @@ git push
 
 推送后 Cloudflare Pages 会自动构建，约 1 分钟上线。
 
-## 首次上线（仓库已推送，只剩 Cloudflare 侧）
+## 首次上线（已完成）
 
 仓库 <https://github.com/supermalou/my-blog> 已推送，`main` 分支就是源文件。
 如果换了电脑，先 `git clone` 再 `npm install --ignore-scripts` 即可恢复环境。
 
-1. 打开 <https://dash.cloudflare.com/> → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，
-   授权 GitHub 并选中 `my-blog` 仓库。
-2. 构建设置：
+Cloudflare 侧已建好 Pages 项目 `malou-blog`（连的是 `supermalou/my-blog` 的 `main` 分支），
+构建设置如下，日常只 `git push` 就会自动重新部署：
 
-   | 字段 | 填写 |
-   | --- | --- |
-   | Framework preset | None |
-   | Build command | `npm run build` |
-   | Build output directory | `public` |
-   | 环境变量 | `NODE_VERSION` = `22` |
+| 字段 | 填写 |
+| --- | --- |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `public` |
+| 环境变量 | `NODE_VERSION` = `22` |
+| 生产分支 | `main` |
 
-   若当前控制台没有 "Build output directory" 字段，直接部署即可，`wrangler.jsonc` 已声明 `./public`。
-
-3. 构建完成后得到 `https://my-blog.pages.dev`（名字被占用时会自动加后缀）。
-   把这个地址写回 `_config.yml` 的 `url:`，再 `git commit && git push` 一次，站内链接才会正确。
+> 附注：账户里另有一个同名 Worker 项目 `my-blog`（`my-blog.2454650543.workers.dev`），
+> 属于新控制台的 Workers 流程，`workers.dev` 域名国内多数网络解析被污染，不要作为对外地址。
+> 对外统一用 Pages 的 `https://malou-blog.pages.dev`。
 
 ## 部署配置（Cloudflare Pages）
 
 | 项目 | 值 |
 | --- | --- |
+| 项目名 | `malou-blog` |
+| 访问地址 | <https://malou-blog.pages.dev> |
 | 构建命令 | `npm run build` |
 | 输出目录 | `public` |
 | Node 版本 | `22`（环境变量 `NODE_VERSION=22`） |
 | 生产分支 | `main` |
 
-新版 Pages 控制台如果没有「Build output directory」字段，会读取根目录的 `wrangler.jsonc`：
-其中的 `assets.directory` 已指向 `./public`，`name` 需要改成与 Cloudflare 项目名一致。
+`wrangler.jsonc` 只对 Workers 流程生效，Pages 流程不读它；保留不影响构建。
 
 ## 常见问题
 
