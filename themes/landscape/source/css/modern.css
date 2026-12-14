@@ -64,10 +64,29 @@ body {
 }
 
 /* ---------- 导航：玻璃胶囊 ---------- */
+/* 让头部外层铺满整张 Hero，导航才能贴到头图四角 */
+#header-outer {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 原主题里 #header-inner 高度为 0 且 overflow:hidden，会把绝对定位的导航裁掉 */
+#header-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  float: none;
+}
+
 #main-nav {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 22px;
+  left: 22px;
   float: none;
   margin: 0;
   display: flex;
@@ -76,8 +95,8 @@ body {
 
 #sub-nav {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 22px;
+  right: 22px;
   float: none;
   margin: 0;
   display: flex;
@@ -140,27 +159,33 @@ body {
 }
 
 /* ---------- 页面主体：主栏 + 侧栏 ---------- */
+/* 原主题的 clearfix 伪元素在 grid/flex 容器里会变成额外子项，必须去掉 */
+#wrap > .outer:before,
+#wrap > .outer:after {
+  content: none;
+  display: none;
+}
+
 #wrap > .outer {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 36px;
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 8px 24px 0;
 }
 
 #main {
   float: none;
-  flex: 1 1 auto;
   width: auto;
   min-width: 0;
+  margin: 0;
 }
 
 #sidebar {
   float: none;
-  flex: 0 0 300px;
   width: 300px;
+  margin: 0;
 }
 
 /* ---------- 文章卡片 ---------- */
@@ -529,6 +554,16 @@ body {
 }
 
 /* ---------- 搜索框 ---------- */
+#search-form-wrap {
+  top: 68px;
+  right: 22px;
+  width: 220px;
+}
+
+#search-form-wrap.on {
+  right: 22px;
+}
+
 .search-form {
   padding: 6px 16px;
   border-radius: 999px;
@@ -536,8 +571,27 @@ body {
 }
 
 /* ---------- 手机导航 ---------- */
+/* 原主题在桌面端靠 #wrap 的不透明背景把移动导航盖住；#wrap 透明后必须显式隐藏 */
 #mobile-nav {
+  display: none;
   background: #1d1d1f;
+}
+
+@media screen and (max-width: 479px) {
+  #mobile-nav {
+    display: block;
+    left: -280px;
+    transition: left .2s ease-out;
+  }
+
+  .mobile-nav-on #mobile-nav {
+    left: 0;
+  }
+
+  /* 手机上导航收进汉堡菜单，避免和右上角图标挤在一起 */
+  .main-nav-link {
+    display: none;
+  }
 }
 
 /* ---------- 响应式 ---------- */
@@ -563,14 +617,13 @@ body {
   }
 
   #wrap > .outer {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 0;
     padding: 4px 14px 0;
   }
 
   #main,
   #sidebar {
-    flex: none;
     width: 100%;
   }
 
