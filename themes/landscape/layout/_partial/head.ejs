@@ -1,5 +1,17 @@
 <head>
   <meta charset="utf-8">
+  <script>
+    /* 首屏渲染前先确定亮暗模式：优先用用户上次选择，否则跟随系统，避免刷新闪白 */
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var mode = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch (e) {}
+    })();
+  </script>
   <%- partial('google-analytics') %>
   <%
   var title = page.title;
